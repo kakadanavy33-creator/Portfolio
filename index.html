@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loun Navy - Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* --- ការកែលម្អរចនាប័ទ្មបន្ថែមសម្រាប់ទំព័រ Profile ផ្ទាល់ខ្លួន --- */
+    
+    /* កំណត់ពណ៌ចម្បងឱ្យត្រូវនឹង CV (Indigo/Royal Blue) */
+    :root {
+      --accent: #4a54b3;
+      --accent-hover: #3b429f;
+    }
+
+    /* Hero Section layout */
+    .hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      text-align: left;
+    }
+    
+    .hero-text {
+      flex: 1;
+    }
+    
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-image-wrapper {
+      flex-shrink: 0;
+    }
+    
+    /* រូបថត Profile រង្វង់មូលមានស្រមោល និងរំលេចពណ៌ស្វាយ */
+    .profile-img {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--accent);
+      box-shadow: 0 15px 35px rgba(74, 84, 179, 0.2);
+      transition: var(--transition);
+    }
+
+    .profile-img:hover {
+      transform: scale(1.03);
+    }
+
+    /* ការរៀបចំផ្នែក Biography & Education Card */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    
+    .bio-card {
+      background-color: var(--bg-secondary);
+      padding: 2.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: var(--transition);
+    }
+
+    .bio-card:hover {
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+    
+    .bio-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .bio-card h3::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+    
+    .bio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bio-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .bio-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .bio-list span {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .bio-list p {
+      color: var(--text-secondary);
+    }
+
+    /* ការរៀបចំផ្នែកបទពិសោធន៍ (Experience) */
+    .exp-timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .exp-item {
+      background-color: var(--bg-primary);
+      padding: 2rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    .exp-item h4 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ប៊ូតុង Filter ស្នាដៃ */
+    .portfolio-filters {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      padding: 0.6rem 1.5rem;
+    }
+
+    /* Responsive សម្រាប់ទូរស័ព្ទ */
+    @media (max-width: 768px) {
+      .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 2rem;
+      }
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .profile-img {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo" style="color: var(--accent); font-weight: 800;">Navy.</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" id="theme-btn" aria-label="Toggle Theme">🌓</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ផ្នែក Hero Section -->
+    <section class="hero">
+      <div class="container hero-container">
+        <div class="hero-text">
+          <h1>Hi, I'm LOUN NAVY.</h1>
+          <p style="font-size: 1.5rem; color: var(--accent); font-weight: 600; margin-bottom: 1.25rem;">Programming & Frontend Developer</p>
+          <p style="font-size: 1.1rem; line-height: 1.8;">ខ្ញុំជាអ្នកសិក្សាផ្នែកសរសេរកម្មវិធី (Programming) ដែលមានជំនាញលើការរចនា និងអភិវឌ្ឍន៍គេហទំព័រ (Frontend Web Development) ព្រមទាំងមានបទពិសោធន៍ជាជំនួយការគ្រូបង្រៀនព័ត៌មានវិទ្យា។</p>
+          <a href="contact.html" class="btn" style="margin-top: 2rem; box-shadow: 0 4px 12px rgba(74, 84, 179, 0.3);">Contact Me</a>
+        </div>
+        <div class="hero-image-wrapper">
+          <img src="images/navy.jpg" alt="Loun Navy" class="profile-img" onerror="this.src='https://via.placeholder.com/260'">
+        </div>
+      </div>
+    </section>
+
+    <!-- ផ្នែក Biography & Education -->
+    <section id="biography" class="container" style="padding-top: 0; padding-bottom: 6rem;">
+      <div class="bio-grid">
+        <!-- ព័ត៌មានផ្ទាល់ខ្លួន -->
+        <div class="bio-card">
+          <h3>Biography</h3>
+          <ul class="bio-list">
+            <li><span>Name:</span> <p>Loun Navy</p></li>
+            <li><span>Date of Birth:</span> <p>27/12/2005</p></li>
+            <li><span>Nationality:</span> <p>Siem Reap</p></li>
+            <li><span>Sex:</span> <p>Female</p></li>
+            <li><span>Age:</span> <p>20 Years</p></li>
+          </ul>
+        </div>
+
+        <!-- ប្រវត្តិសិក្សា -->
+        <div class="bio-card">
+          <h3>Education</h3>
+          <ul class="bio-list">
+            <li><span>2023 - 2027:</span> <p>Programming (University)</p></li>
+            <li><span>2012 - 2023:</span> <p>General Knowledge school</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- បទពិសោធន៍ការងារ (Experience) -->
+    <section id="experience" style="background-color: var(--bg-secondary); padding: 6rem 0;">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="exp-timeline">
+          <div class="exp-item">
+            <h4>Assistant IT Teacher</h4>
+            <p style="color: var(--text-secondary); line-height: 1.7;">Supported teaching activities, helped students with IT tasks, and assisted in maintaining computer equipment.</p>
+          </div>
+          <div class="exp-item">
+            <h4>YouTube Channel Manager</h4>
+            <p style="color: var(--text-secondary); line-height: 1.7;">Responsible for uploading content, organizing playlists, and monitoring basic channel performance to support audience growth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ផ្នែកស្នាដៃសិក្សា (Portfolio) -->
+    <section id="portfolio" class="container">
+      <h2 class="section-title">My Projects</h2>
+      
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="development">Development</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-card" data-category="development">
+          <div class="portfolio-info">
+            <h3>E-Commerce Engine</h3>
+            <p>A fast, responsive web shop built with HTML, CSS, and JS.</p>
+          </div>
+        </div>
+        <div class="portfolio-card" data-category="design">
+          <div class="portfolio-info">
+            <h3>Adobe Photoshop Artworks</h3>
+            <p>Creative poster and layout design templates.</p>
+          </div>
+        </div>
+        <div class="portfolio-card" data-category="development">
+          <div class="portfolio-info">
+            <h3>Task Manager App</h3>
+            <p>A drag-and-drop task board built for remote teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Loun Navy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // JS សម្រាប់មុខងារ Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        portfolioCards.forEach(card => {
+          if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
