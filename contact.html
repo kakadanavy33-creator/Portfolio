@@ -9,21 +9,99 @@
     /* --- ការកែលម្អរចនាប័ទ្មបន្ថែមសម្រាប់ទំព័រ Contact --- */
     
     :root {
+      /* Fallback variables in case style.css values are missing */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      /* Accent Colors */
       --accent: #4a54b3;
       --accent-hover: #3b429f;
       --success: #10b981;
     }
 
+    /* Global reset adjustments for page integration */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Navigation Polish */
+    header {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Contact Section Layout */
     .contact-container {
-      padding: 6rem 0;
+      padding: 6rem 1.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
+      min-height: calc(100vh - 200px);
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 2rem;
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.5px;
     }
 
     /* រចនាប័ទ្ម Form ទំនាក់ទំនងបែបលំដាប់ខ្ពស់ (Modern Minimalist Form) */
@@ -35,13 +113,13 @@
       padding: 3rem;
       border-radius: 16px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
       transition: var(--transition);
     }
 
     .contact-form:hover {
-      box-shadow: 0 25px 50px rgba(74, 84, 179, 0.08);
-      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(74, 84, 179, 0.06);
+      transform: translateY(-4px);
     }
 
     .form-group {
@@ -53,9 +131,9 @@
       display: block;
       margin-bottom: 0.6rem;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
       color: var(--text-secondary);
     }
 
@@ -83,7 +161,7 @@
     /* ប៊ូតុងផ្ញើសារ */
     .contact-form .btn {
       width: 100%;
-      padding: 1rem;
+      padding: 1.1rem;
       border-radius: 10px;
       font-size: 1rem;
       font-weight: 600;
@@ -92,13 +170,13 @@
       background-color: var(--accent);
       color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(74, 84, 179, 0.25);
+      box-shadow: 0 8px 20px rgba(74, 84, 179, 0.2);
       transition: var(--transition);
     }
 
     .contact-form .btn:hover {
       background-color: var(--accent-hover);
-      box-shadow: 0 10px 25px rgba(74, 84, 179, 0.35);
+      box-shadow: 0 10px 25px rgba(74, 84, 179, 0.3);
       transform: translateY(-1px);
     }
 
@@ -109,17 +187,30 @@
     /* ស្ថានភាពប៊ូតុងពេលកំពុងផ្ញើ */
     .contact-form .btn:disabled {
       background-color: var(--text-secondary);
+      opacity: 0.7;
       cursor: not-allowed;
       box-shadow: none;
+    }
+
+    /* Footer Polish */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
     }
 
     /* Responsive សម្រាប់ទូរស័ព្ទ */
     @media (max-width: 768px) {
       .contact-container {
-        padding: 4rem 0;
+        padding: 4rem 1rem;
+      }
+      .section-title {
+        font-size: 1.75rem;
       }
       .contact-form {
-        padding: 2rem;
+        padding: 2rem 1.5rem;
         border-radius: 12px;
       }
     }
@@ -145,11 +236,11 @@
     <form class="contact-form" id="contact-form">
       <div class="form-group">
         <label for="name">Name</label>
-        <input type="text" id="name" required placeholder="Your Name">
+        <input type="text" id="name" required placeholder="Your Name" autocomplete="name">
       </div>
       <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email" required placeholder="your@email.com">
+        <input type="email" id="email" required placeholder="your@email.com" autocomplete="email">
       </div>
       <div class="form-group">
         <label for="message">Message</label>

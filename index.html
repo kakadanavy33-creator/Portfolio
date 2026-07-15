@@ -10,11 +10,101 @@
     
     /* កំណត់ពណ៌ចម្បងឱ្យត្រូវនឹង CV (Indigo/Royal Blue) */
     :root {
+      /* Fallback variables in case style.css values are missing */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --shadow: rgba(15, 23, 42, 0.05);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      
       --accent: #4a54b3;
       --accent-hover: #3b429f;
     }
 
+    /* Core Reset & Spacing */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Sections styling */
+    section {
+      padding: 6rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      letter-spacing: -0.5px;
+    }
+
     /* Hero Section layout */
+    .hero {
+      background-color: var(--bg-primary);
+    }
+
     .hero-container {
       display: flex;
       align-items: center;
@@ -32,6 +122,23 @@
       font-weight: 800;
       letter-spacing: -1.5px;
       margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
     }
 
     .hero-image-wrapper {
@@ -97,6 +204,7 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      list-style: none;
     }
 
     .bio-list li {
@@ -135,6 +243,9 @@
       border-radius: 8px;
       border-left: 4px solid var(--accent);
       box-shadow: 0 4px 10px var(--shadow);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .exp-item h4 {
@@ -146,19 +257,86 @@
     /* ប៊ូតុង Filter ស្នាដៃ */
     .portfolio-filters {
       display: flex;
+      justify-content: center;
       gap: 0.75rem;
       margin-bottom: 2.5rem;
     }
 
     .filter-btn {
+      font-family: inherit;
       font-weight: 500;
+      font-size: 0.95rem;
+      background: var(--bg-primary);
       border: 1.5px solid var(--border);
+      color: var(--text-secondary);
       border-radius: 30px;
       padding: 0.6rem 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Portfolio Items Layout */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: var(--transition);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(74, 84, 179, 0.1);
+    }
+
+    .portfolio-info {
+      padding: 2rem;
+    }
+
+    .portfolio-info h3 {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .portfolio-info p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
     }
 
     /* Responsive សម្រាប់ទូរស័ព្ទ */
     @media (max-width: 768px) {
+      section {
+        padding: 4rem 0;
+      }
       .hero-container {
         flex-direction: column-reverse;
         text-align: center;
@@ -174,6 +352,9 @@
       .profile-img {
         width: 200px;
         height: 200px;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -216,10 +397,10 @@
           <h3>Biography</h3>
           <ul class="bio-list">
             <li><span>Name:</span> <p>Loun Navy</p></li>
-            <li><span>Date of Birth:</span> <p>27/12/2005</p></li>
-            <li><span>Nationality:</span> <p>Siem Reap</p></li>
+            <li><span>Date of Birth:</span> <p>12/3/2005</p></li>
+            <li><span>Nationality:</span> <p>Khmer</p></li>
             <li><span>Sex:</span> <p>Female</p></li>
-            <li><span>Age:</span> <p>20 Years</p></li>
+            <li><span>Age:</span> <p>21 Years</p></li>
           </ul>
         </div>
 
